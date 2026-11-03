@@ -96,6 +96,24 @@
     </div>
   </header>
 
+  <!-- ================= LAUNCH PROMO LIVE BULLETIN BANNER ================= -->
+  <div class="bg-gradient-to-r from-red-950 via-[#1C120C] to-stone-950 border-b border-amber-600/30 px-3 py-2 z-35 relative no-print shadow-inner">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-4 text-[10px] md:text-xs">
+      <div class="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+        </span>
+        <span>Final Call Launch Promo: Exactly 174 Slots Remaining</span>
+      </div>
+      <div class="text-stone-300 font-medium flex items-center gap-2">
+        <span>Counter Cut-Off: <strong class="text-white font-mono">5:00 PM</strong></span>
+        <span class="text-stone-600">•</span>
+        <span>Late AR Intake: <strong class="text-amber-400 font-mono">7:00 PM</strong> (Morning Priority Queue)</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= QUICK SELECTOR ================= -->
   <nav class="shrink-0 bg-[#141210] border-b border-stone-800 px-3 py-2 z-30 sticky top-0 shadow-md no-print">
     <div class="flex items-center gap-2 overflow-x-auto chip-scroll pb-1">
@@ -105,11 +123,11 @@
       <button onclick="selectSector('begonia-f')" class="chip-btn px-3 py-1.5 rounded bg-emerald-950/70 border border-emerald-600/60 text-emerald-300 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all">
         Begonia F (New)
       </button>
+      <button onclick="selectSector('begonia-a')" class="chip-btn px-3 py-1.5 rounded bg-stone-900 border border-stone-700 text-stone-300 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all">
+        Begonia A (Reconciled)
+      </button>
       <button onclick="selectSector('begonia-c')" class="chip-btn px-3 py-1.5 rounded bg-stone-900 border border-stone-700 text-stone-300 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all">
         Begonia C
-      </button>
-      <button onclick="selectSector('begonia-a')" class="chip-btn px-3 py-1.5 rounded bg-stone-900 border border-stone-700 text-stone-300 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all">
-        Begonia A
       </button>
       <button onclick="selectSector('begonia-d')" class="chip-btn px-3 py-1.5 rounded bg-stone-900 border border-stone-700 text-stone-300 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all">
         Begonia D
@@ -457,14 +475,23 @@
       }
     }, 30000);
 
-    // Complete Verified Pricing Data Structure (Oct 28 Reconciled)
+    // Complete Verified Pricing Data Structure (Nov 03, 2026 Reconciled)
     const SECTOR_DATA = {
       'begonia-f': {
-        name: 'Begonia F', badge: 'Newly Opened Prime Sector (₱917/mo Hook)', isHold: false,
+        name: 'Begonia F', badge: 'Fresh Launch • ₱917/mo Hook (174 Promo Slots Left)', isHold: false,
         tiers: [
-          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 65000, discount: 10000, ncp: 55000, lotPrice: 41250, mcf: 13750, spotCash: 46750, spotDp: 8800, splitDp: 917, bal2yr: 1834, bal3yr: 1420, bal5yr: 979 },
-          { type: 'Lawn - Premium (PRM)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 },
-          { type: 'Lawn - Special Premium (SPR)', status: 'AVAILABLE', origPrice: 80000, discount: 10000, ncp: 70000, lotPrice: 52500, mcf: 17500, spotCash: 59500, spotDp: 11200, splitDp: 1167, bal2yr: 2334, bal3yr: 1807, bal5yr: 1246 }
+          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 65000, discount: 10000, ncp: 55000, lotPrice: 41250, mcf: 13750, spotCash: 46750, spotDp: 8800, splitDp: 917, bal2yr: 1834, bal3yr: 1420, bal5yr: 979, corridors: 'Blk 12, 22, 32 (Lots 1–2 or 1–3)' },
+          { type: 'Lawn - Premium (PRM)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068, corridors: '1.5m–2.0m Pathwalks (Blks 1–11, 20–21, 30–31)' },
+          { type: 'Lawn - Special Premium (SPR)', status: 'AVAILABLE', origPrice: 80000, discount: 10000, ncp: 70000, lotPrice: 52500, mcf: 17500, spotCash: 59500, spotDp: 11200, splitDp: 1167, bal2yr: 2334, bal3yr: 1807, bal5yr: 1246, corridors: '11M R.R.O.W. Roadside (Blks 80, 81, 82)' }
+        ]
+      },
+      'begonia-a': {
+        name: 'Begonia A', badge: 'Entrance Corridor • Reconciled PRM/SPR Active', isHold: false,
+        tiers: [
+          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068, corridors: 'Blk 50, 47, 14 (Reserves: Blks 16, 43, 44, 56, 68–75)' },
+          { type: 'Lawn - Premium (PRM)', status: 'AVAILABLE', origPrice: 75000, discount: 10000, ncp: 65000, lotPrice: 48750, mcf: 16250, spotCash: 55250, spotDp: 10400, splitDp: 1084, bal2yr: 2167, bal3yr: 1678, bal5yr: 1157, corridors: 'Blk 53 (Lots 1–8 open), Blk 84 (Lots 1–7), Blk 86 (Lots 1–6)' },
+          { type: 'Lawn - Special Premium (SPR)', status: 'AVAILABLE', origPrice: 90000, discount: 10000, ncp: 80000, lotPrice: 60000, mcf: 20000, spotCash: 68000, spotDp: 12800, splitDp: 1334, bal2yr: 2667, bal3yr: 2066, bal5yr: 1424, corridors: 'Blk 51 (Lots 1–5 open), Blk 76 (Lots 1–5), Blk 77 (Lots 1–2, 5–8)' },
+          { type: 'Estate Lot (12 Lots)', status: 'AVAILABLE', origPrice: 1080000, discount: 120000, ncp: 960000, lotPrice: 720000, mcf: 240000, spotCash: 816000, spotDp: 153600, splitDp: 16000, bal2yr: 32000, bal3yr: 24782, bal5yr: 17084 }
         ]
       },
       'begonia-c': {
@@ -492,26 +519,17 @@
           { type: 'Projected Lawn (PRM)', status: 'UNRELEASED', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 }
         ]
       },
-      'begonia-a': {
-        name: 'Begonia A', badge: 'Entrance Corridor', isHold: false,
-        tiers: [
-          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 },
-          { type: 'Lawn - Premium (PRM)', status: 'AVAILABLE', origPrice: 75000, discount: 10000, ncp: 65000, lotPrice: 48750, mcf: 16250, spotCash: 55250, spotDp: 10400, splitDp: 1084, bal2yr: 2167, bal3yr: 1678, bal5yr: 1157 },
-          { type: 'Lawn - Special Premium (SPR)', status: 'AVAILABLE', origPrice: 90000, discount: 10000, ncp: 80000, lotPrice: 60000, mcf: 20000, spotCash: 68000, spotDp: 12800, splitDp: 1334, bal2yr: 2667, bal3yr: 2066, bal5yr: 1424 },
-          { type: 'Estate Lot (12 Lots)', status: 'AVAILABLE', origPrice: 1080000, discount: 120000, ncp: 960000, lotPrice: 720000, mcf: 240000, spotCash: 816000, spotDp: 153600, splitDp: 16000, bal2yr: 32000, bal3yr: 24782, bal5yr: 17084 }
-        ]
-      },
       'begonia-d': {
-        name: 'Begonia D', badge: 'Inner Contiguous Core', isHold: false,
+        name: 'Begonia D', badge: 'Clan Core • Contiguous Runs Active', isHold: false,
         tiers: [
-          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 },
+          { type: 'Lawn - Standard (STD)', status: 'AVAILABLE', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068, corridors: 'Blk 36, 41, 42 (Reserves: Blks 23–26, 33, 37–38, 44–45)' },
           { type: 'Lawn - Premium (PRM)', status: 'AVAILABLE', origPrice: 75000, discount: 10000, ncp: 65000, lotPrice: 48750, mcf: 16250, spotCash: 55250, spotDp: 10400, splitDp: 1084, bal2yr: 2167, bal3yr: 1678, bal5yr: 1157 },
           { type: 'Lawn - Special Premium (SPR)', status: 'AVAILABLE', origPrice: 90000, discount: 10000, ncp: 80000, lotPrice: 60000, mcf: 20000, spotCash: 68000, spotDp: 12800, splitDp: 1334, bal2yr: 2667, bal3yr: 2066, bal5yr: 1424 },
           { type: 'Estate Lot (12 Lots)', status: 'AVAILABLE', origPrice: 1080000, discount: 120000, ncp: 960000, lotPrice: 720000, mcf: 240000, spotCash: 816000, spotDp: 153600, splitDp: 16000, bal2yr: 32000, bal3yr: 24782, bal5yr: 17084 }
         ]
       },
       'cattleya-b': {
-        name: 'Cattleya B', badge: 'East Perimeter', isHold: false,
+        name: 'Cattleya B', badge: 'East Perimeter (Unreleased)', isHold: false,
         tiers: [
           { type: 'Lawn - Standard (STD)', status: 'UNRELEASED', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 },
           { type: 'Lawn - Premium (PRM)', status: 'UNRELEASED', origPrice: 75000, discount: 10000, ncp: 65000, lotPrice: 48750, mcf: 16250, spotCash: 55250, spotDp: 10400, splitDp: 1084, bal2yr: 2167, bal3yr: 1678, bal5yr: 1157 },
@@ -520,7 +538,7 @@
         ]
       },
       'dahlia-c': {
-        name: 'Dahlia C', badge: 'West Perimeter', isHold: false,
+        name: 'Dahlia C', badge: 'West Perimeter (Unreleased)', isHold: false,
         tiers: [
           { type: 'Lawn - Standard (STD)', status: 'UNRELEASED', origPrice: 70000, discount: 10000, ncp: 60000, lotPrice: 45000, mcf: 15000, spotCash: 51000, spotDp: 9600, splitDp: 1000, bal2yr: 2000, bal3yr: 1549, bal5yr: 1068 },
           { type: 'Lawn - Premium (PRM)', status: 'UNRELEASED', origPrice: 75000, discount: 10000, ncp: 65000, lotPrice: 48750, mcf: 16250, spotCash: 55250, spotDp: 10400, splitDp: 1084, bal2yr: 2167, bal3yr: 1678, bal5yr: 1157 },
@@ -529,7 +547,7 @@
         ]
       },
       'azalea-a': {
-        name: 'Azalea A', badge: 'Prime Lot / Investors', isHold: true,
+        name: 'Azalea A', badge: 'Prime Lot / Investors (Quarantined)', isHold: true,
         tiers: [
           { type: 'Lawn - Special Premium (SPR)', status: 'INVESTOR HOLD', origPrice: 260000, discount: 10000, ncp: 250000, lotPrice: 187500, mcf: 62500, spotCash: 212500, spotDp: 40000, splitDp: 4167, bal2yr: 8334, bal3yr: 6454, bal5yr: 4449 },
           { type: 'Estate Lot (12 Lots)', status: 'INVESTOR HOLD', origPrice: 3120000, discount: 120000, ncp: 3000000, lotPrice: 2250000, mcf: 750000, spotCash: 2550000, spotDp: 480000, splitDp: 50000, bal2yr: 100000, bal3yr: 77442, bal5yr: 53387 }
@@ -733,6 +751,11 @@
           statusBadge = `<span class="text-[10px] bg-red-950 text-red-400 border border-red-900 px-2 py-0.5 rounded font-bold uppercase">${tier.status}</span>`;
         }
 
+        const showCorridors = isUnlocked || !isClientLocked;
+        const corridorHTML = tier.corridors
+          ? `<div class="mt-2 text-[10px] ${showCorridors ? 'text-amber-400/90 bg-amber-950/30 border-amber-900/40' : 'text-stone-500 bg-stone-900/40 border-stone-800'} font-mono border px-2.5 py-1.5 rounded">📍 Priority: ${showCorridors ? tier.corridors : 'Coordinates locked • Verify via desk'}</div>`
+          : '';
+
         let financialsHTML = `
           <div class="space-y-1.5 text-xs pt-2 border-t border-stone-800/80 mt-3">
             <div class="flex justify-between font-bold">
@@ -780,6 +803,7 @@
             </div>
             ${statusBadge}
           </div>
+          ${corridorHTML}
           ${financialsHTML}
         `;
         container.appendChild(card);
@@ -789,7 +813,7 @@
     function generateQuotationText() {
       const data = SECTOR_DATA[activeSectorKey];
       const mult = currentLotCount;
-      const primaryTier = data.tiers[0];
+      const primaryTier = data.tiers.find(t => t.status === 'AVAILABLE') || data.tiers[0];
 
       return `FOREST LAKE SAN JACINTO
 Official Price Quotation
