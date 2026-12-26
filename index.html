@@ -170,9 +170,9 @@
     <!-- PROGRESS BAR (3 STEPS) -->
     <div class="glass-panel rounded-2xl px-4 py-3 mb-5">
       <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold mb-2">
-        <button type="button" onclick="goStep(1)" id="crumb1" class="text-forestDeep font-bold">1. Phase</button>
+        <button type="button" onclick="goStep(1)" id="crumb1" class="text-forestDeep font-bold">1. Lot Tier</button>
         <span class="text-gold">/</span>
-        <button type="button" onclick="goStep(2)" id="crumb2" class="text-muted hover:text-forest">2. Lote at Bayad</button>
+        <button type="button" onclick="goStep(2)" id="crumb2" class="text-muted hover:text-forest">2. Bayaran</button>
         <span class="text-gold">/</span>
         <button type="button" onclick="goStep(3)" id="crumb3" class="text-muted hover:text-forest">3. Availability</button>
       </div>
@@ -185,26 +185,29 @@
     <section id="step1" class="step-panel space-y-4">
       <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
         <div class="flex items-center gap-3">
-          <img src="assets/duo-jc-rowena-avatar.jpg" alt="SC JC Cañizares at AM Rowena Comilang"
-            class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/70 shadow-sm shrink-0">
+          <img src="assets/jc-solo-avatar.jpg" alt="SC John Edcee Cañizares — Forest Lake Urdaneta"
+            class="w-12 h-12 rounded-full object-cover ring-2 ring-gold shadow-sm shrink-0">
           <div class="min-w-0">
             <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-goldInk">Dec 6, 2026 Verified Pricelist</div>
-            <div id="trustLine" class="text-xs font-semibold text-charcoal leading-snug">JC Cañizares &amp; AM Rowena Comilang</div>
+            <div id="trustLine" class="text-xs font-semibold text-charcoal leading-snug">SC John Edcee Cañizares • Cassia Agency</div>
           </div>
         </div>
         <h1 class="font-serif text-[26px] sm:text-3xl font-semibold text-forestDeep leading-snug">
           Mapayapang lote para sa pamilya — <em class="italic text-forestSoft font-medium">simula sa ₱1,333/mo.</em>
         </h1>
         <p class="text-xs sm:text-sm text-muted leading-relaxed">
-          Parehong parke: <strong class="text-charcoal">₱68,000</strong> (Spot Cash ngayon) vs <strong class="text-charcoal">₱198,000</strong> (Mature Phase). Walang rush, kumpirmado muna sa branch bago magbayad.
+          Active na slots sa <strong class="text-charcoal">King &amp; Queen Palm (Phases 2–3)</strong>: <strong class="text-charcoal">₱68,000</strong> Spot Cash vs <strong class="text-charcoal">₱120,000</strong> At-Need. Kumpirmado muna sa branch bago magbayad.
         </p>
       </div>
 
       <div id="sectorGrid" class="space-y-2.5"></div>
+      <p class="text-[11px] text-center text-forestDeep/80 px-2 font-medium">
+        Note: Wala nang available lots sa Jade Palm at Golden/Emerald/Red (Developed) areas — King &amp; Queen Palm (Phases 2–3) lamang ang active.
+      </p>
 
       <button type="button" onclick="goStep(2)"
         class="w-full py-4 rounded-2xl bg-forest hover:bg-forestDeep text-white font-bold text-sm tracking-wide transition shadow-lg">
-        Sunod: Piliin ang Lote at Bayad
+        Sunod: Piliin ang Bayaran
       </button>
 
       <div class="flex items-center justify-center gap-4 pt-1 text-xs font-semibold text-forestDeep">
@@ -346,7 +349,7 @@
 
   <!-- CALM GLASS FOOTER -->
   <footer class="relative z-10 bg-white/75 backdrop-blur-md border-t border-white/80 py-5 px-4 text-center text-[11px] text-muted space-y-1">
-    <div id="footerDeskLine"><strong class="text-forestDeep">SC John Edcee Cañizares</strong> (0919 368 2062) • AM Rowena A. Comilang (0917 755 9492)</div>
+    <div id="footerDeskLine"><strong class="text-forestDeep">SC John Edcee Cañizares</strong> (0919 368 2062) • Cassia Agency</div>
     <div class="text-[10px]">Official Dec 6, 2026 regular pricelist. Kinukumpirma muna ang eksaktong slot sa branch bago magbayad.</div>
     <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-forest/80 pt-0.5">Digital Desk: JC Cañizares • Cassia Agency</div>
   </footer>
@@ -377,45 +380,20 @@
     const rawAgent = (params.get("agent") || "jc").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "jc";
     const activeAgent = AGENTS[rawAgent] || { name: `Cassia Agent (${rawAgent})`, phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL };
 
+    // ACTIVE INVENTORY ONLY (AM Rowena, Dec 27, 2026): King & Queen Palm (Phases 2 & 3)
+    const ACTIVE_TIERS = {
+      STD: { label: "Standard Lawn Lot (STD)", badge: "Pinakasulit na Simula", tcp: 80000, spot: 68000, spotDp: 12800, splitDp12: 1333, bal80: 64000, m2: 2667, m3: 2065, m5: 1424, atNeed: 120000 },
+      PRM: { label: "Premium Lawn Lot (PRM)", badge: "Mas Magandang Pwesto", tcp: 89000, spot: 75650, spotDp: 14240, splitDp12: 1483, bal80: 71200, m2: 2967, m3: 2297, m5: 1584, atNeed: 133500 },
+      SPR: { label: "Special Premium (SPR)", badge: "Prime Lawn Slot", tcp: 123000, spot: 104550, spotDp: 19680, splitDp12: 2050, bal80: 98400, m2: 4100, m3: 3175, m5: 2189, atNeed: 184500 },
+      EST: { label: "Family Estate (12 Lots)", badge: "Private Mausoleum Area", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
+    };
+
     const SECTORS = [
       {
         id: "kq",
         name: "King & Queen Palm",
         phase: "Phase 2 & 3",
-        badge: "Pinakasulit na Simula",
-        fromText: "₱68,000 Spot Cash • ₱1,333/mo DP",
-        tiers: {
-          STD: { label: "Standard (STD)", tcp: 80000, spot: 68000, spotDp: 12800, splitDp12: 1333, bal80: 64000, m2: 2667, m3: 2065, m5: 1424, atNeed: 120000 },
-          PRM: { label: "Premium (PRM)", tcp: 89000, spot: 75650, spotDp: 14240, splitDp12: 1483, bal80: 71200, m2: 2967, m3: 2297, m5: 1584, atNeed: 133500 },
-          SPR: { label: "Super Premium", tcp: 123000, spot: 104550, spotDp: 19680, splitDp12: 2050, bal80: 98400, m2: 4100, m3: 3175, m5: 2189, atNeed: 184500 },
-          EST: { label: "Family Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
-        }
-      },
-      {
-        id: "jade",
-        name: "Jade Palm",
-        phase: "Phase 2",
-        badge: "Limitadong Slots",
-        fromText: "₱81,600 Spot Cash • ₱1,600/mo DP",
-        tiers: {
-          STD: { label: "Standard (STD)", tcp: 96000, spot: 81600, spotDp: 15360, splitDp12: 1600, bal80: 76800, m2: 3200, m3: 2478, m5: 1708, atNeed: 144000 },
-          PRM: { label: "Premium (PRM)", tcp: 106000, spot: 90100, spotDp: 16960, splitDp12: 1767, bal80: 84800, m2: 3533, m3: 2736, m5: 1886, atNeed: 159000 },
-          SPR: { label: "Super Premium", tcp: 126000, spot: 107100, spotDp: 20160, splitDp12: 2100, bal80: 100800, m2: 4200, m3: 3253, m5: 2242, atNeed: 189000 },
-          EST: { label: "Family Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
-        }
-      },
-      {
-        id: "ger",
-        name: "Golden / Emerald / Red",
-        phase: "Mature Phases",
-        badge: "Prime Area",
-        fromText: "₱168,300 Spot Cash • ₱3,300/mo DP",
-        tiers: {
-          STD: { label: "Standard (STD)", tcp: 198000, spot: 168300, spotDp: 31680, splitDp12: 3300, bal80: 158400, m2: 6600, m3: 5111, m5: 3524, atNeed: 297000 },
-          PRM: { label: "Premium (PRM)", tcp: 238000, spot: 202300, spotDp: 38080, splitDp12: 3967, bal80: 190400, m2: 7933, m3: 6144, m5: 4235, atNeed: 357000 },
-          SPR: { label: "Super Premium", tcp: 300000, spot: 255000, spotDp: 48000, splitDp12: 5000, bal80: 240000, m2: 10000, m3: 7744, m5: 5339, atNeed: 450000 },
-          EST: { label: "Family Estate (12 Lots)", tcp: 3972000, spot: 3376200, spotDp: 635520, splitDp12: 66200, bal80: 3177600, m2: 132400, m3: 102532, m5: 70684, atNeed: 5958000 }
-        }
+        tiers: ACTIVE_TIERS
       }
     ];
 
@@ -470,16 +448,16 @@
     }
 
     function render() {
-      // Step 1 phase cards
-      document.getElementById("sectorGrid").innerHTML = SECTORS.map(s => {
-        const active = s.id === state.sectorId;
+      // Step 1 active lot tier cards (King & Queen Palm, Phases 2–3 ONLY)
+      document.getElementById("sectorGrid").innerHTML = Object.entries(ACTIVE_TIERS).map(([k, t]) => {
+        const active = k === state.tierKey;
         return `
-          <button type="button" onclick="setSector('${s.id}')"
+          <button type="button" onclick="setTier('${k}')"
             class="glass-card w-full text-left p-4 rounded-2xl flex items-center justify-between gap-3 ${active ? 'active' : ''}">
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-bold tracking-[0.14em] text-goldInk">${s.badge} • ${s.phase}</div>
-              <div class="font-serif text-lg font-semibold text-forestDeep mt-0.5">${s.name}</div>
-              <div class="text-xs text-muted mt-0.5 font-medium tabular-nums">${s.fromText}</div>
+              <div class="text-[10px] uppercase font-bold tracking-[0.14em] text-goldInk">${t.badge} • King &amp; Queen Ph 2–3</div>
+              <div class="font-serif text-lg font-semibold text-forestDeep mt-0.5">${t.label}</div>
+              <div class="text-xs text-muted mt-0.5 font-medium tabular-nums">${peso(t.spot)} Spot Cash • ${peso(t.splitDp12)}/mo DP</div>
             </div>
             <div class="w-5 h-5 rounded-full border-2 shrink-0 flex items-center justify-center ${active ? 'border-forest bg-forest' : 'border-forest/25 bg-white'}">
               ${active ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
