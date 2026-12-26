@@ -75,8 +75,8 @@
         </div>
       </div>
       <div class="text-right shrink-0">
-        <div id="headerAgentName" class="text-[11px] sm:text-xs font-semibold text-charcoal leading-tight">SC John Edcee Cañizares</div>
-        <div id="headerAgentPhone" class="text-[10px] text-muted leading-tight">0919 368 2062</div>
+        <div id="headerAgentName" class="text-[11px] sm:text-xs font-semibold text-charcoal leading-tight">Official Lot Guide</div>
+        <div id="headerAgentPhone" class="text-[10px] text-muted leading-tight">Active Phases 2 &amp; 3</div>
       </div>
     </div>
   </header>
@@ -235,6 +235,12 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
         </div>
 
+        <div id="assistedByWrap">
+          <label for="assistedBy" class="block text-xs font-semibold text-charcoal mb-1">Who assisted you? <span class="font-normal text-muted">(optional — credits your agent)</span></label>
+          <input id="assistedBy" type="text" placeholder="Agent name, or leave blank if from Page"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
+        </div>
+
         <button id="submitBtn" type="submit"
           class="w-full py-3.5 rounded-xl bg-forest hover:bg-forestDark text-white font-semibold text-sm transition shadow-sm">
           Check Live Availability
@@ -255,9 +261,9 @@
 
   <!-- CALM FOOTER -->
   <footer class="border-t border-line bg-white py-4 px-4 text-center text-[11px] text-muted space-y-1">
-    <div id="footerDeskLine"><strong class="text-charcoal">SC John Edcee Cañizares</strong> (0919 368 2062) · AM Rowena A. Comilang (0917 755 9492)</div>
+    <div id="footerDeskLine"><strong class="text-charcoal">Forest Lake Urdaneta</strong> · Cassia Agency Official Team Desk</div>
     <div class="text-[10px]">Official Dec 6, 2026 regular pricelist. Exact live slot confirmed at branch office before payment.</div>
-    <div class="text-[10px] text-muted/80">Powered by JC Digital Desk</div>
+    <div class="text-[10px] text-muted/80">Digital System by JC Cañizares</div>
   </footer>
 
   <!-- PRICELIST MODAL -->
@@ -273,57 +279,48 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGPJJ8y1dS3p2RDIPUAaG9TE8BcQe5jVZEe2FVzbi2aCSeThspn5QveA9yU_eQ8eyaDw/exec";
-    const DEFAULT_MESSENGER_URL = "https://m.me/jhn.cnzrs";
+    const CASSIA_PAGE_MESSENGER_URL = "https://m.me/61597949466086";
 
-    // Multi-agent link attribution: ?agent=jc | ?agent=rowena | ?agent=<custom>
+    // Team-First multi-agent attribution:
+    // - No ?agent=  -> Generic Cassia Agency header (ZERO personal phone number hoarding!)
+    // - ?agent=jc   -> SC John Edcee Cañizares (0919 368 2062)
+    // - ?agent=rowena -> AM Rowena A. Comilang (0917 755 9492)
+    // - ?agent=<id>&name=<Name>&phone=<09xx>&fb=<m.me/handle> -> 100% THAT agent's own contact!
     const AGENTS = {
-      jc: { name: "SC John Edcee Cañizares", phone: "0919 368 2062", messenger: DEFAULT_MESSENGER_URL },
-      rowena: { name: "AM Rowena A. Comilang", phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL },
-      lorie: { name: "Cassia Agency Desk", phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL }
+      team: { name: "Official Lot Guide", phone: "Cassia Agency • Active Ph 2–3", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: true },
+      jc: { name: "SC John Edcee Cañizares", phone: "0919 368 2062", messenger: "https://m.me/jhn.cnzrs", isTeamDefault: false },
+      rowena: { name: "AM Rowena A. Comilang", phone: "0917 755 9492", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: false },
+      lorie: { name: "Cassia Agency Desk", phone: "Official Branch Guide", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: true }
     };
 
     const params = new URLSearchParams(window.location.search);
-    const rawAgent = (params.get("agent") || "jc").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "jc";
-    const activeAgent = AGENTS[rawAgent] || { name: `Cassia Agent (${rawAgent})`, phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL };
+    const rawAgentParam = (params.get("agent") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+    const rawAgent = rawAgentParam || "team";
+    const customName = (params.get("name") || "").replace(/[<>]/g, "").trim().slice(0, 48);
+    const customPhone = (params.get("phone") || "").replace(/[^0-9+\-\s()]/g, "").trim().slice(0, 20);
+    const customFbRaw = (params.get("fb") || "").trim().replace(/[^a-zA-Z0-9._\-/:]/g, "");
+    const customMessenger = customFbRaw
+      ? (customFbRaw.startsWith("https://m.me/") ? customFbRaw : `https://m.me/${customFbRaw.replace(/^\/+/, "")}`)
+      : "";
+    const activeAgent = AGENTS[rawAgent] || {
+      name: customName || `Cassia Agent (${rawAgent})`,
+      phone: customPhone || "Ask the agent who shared this",
+      messenger: customMessenger || CASSIA_PAGE_MESSENGER_URL,
+      isTeamDefault: false
+    };
 
     const SECTORS = [
       {
         id: "kq",
         name: "King & Queen Palm",
-        phase: "Phase 2 & 3",
-        badge: "Lowest Entry Tier",
+        phase: "Phase 2 & 3 (Active)",
+        badge: "Available Lots Now",
         fromText: "₱68,000 spot · ₱1,333/mo",
         tiers: {
           STD: { label: "Standard (STD)", tcp: 80000, spot: 68000, spotDp: 12800, splitDp12: 1333, bal80: 64000, m2: 2667, m3: 2065, m5: 1424, atNeed: 120000 },
           PRM: { label: "Premium (PRM)", tcp: 89000, spot: 75650, spotDp: 14240, splitDp12: 1483, bal80: 71200, m2: 2967, m3: 2297, m5: 1584, atNeed: 133500 },
           SPR: { label: "Super Premium", tcp: 123000, spot: 104550, spotDp: 19680, splitDp12: 2050, bal80: 98400, m2: 4100, m3: 3175, m5: 2189, atNeed: 184500 },
           EST: { label: "Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
-        }
-      },
-      {
-        id: "jade",
-        name: "Jade Palm",
-        phase: "Phase 2",
-        badge: "Limited Availability",
-        fromText: "₱81,600 spot · ₱1,600/mo",
-        tiers: {
-          STD: { label: "Standard (STD)", tcp: 96000, spot: 81600, spotDp: 15360, splitDp12: 1600, bal80: 76800, m2: 3200, m3: 2478, m5: 1708, atNeed: 144000 },
-          PRM: { label: "Premium (PRM)", tcp: 106000, spot: 90100, spotDp: 16960, splitDp12: 1767, bal80: 84800, m2: 3533, m3: 2736, m5: 1886, atNeed: 159000 },
-          SPR: { label: "Super Premium", tcp: 126000, spot: 107100, spotDp: 20160, splitDp12: 2100, bal80: 100800, m2: 4200, m3: 3253, m5: 2242, atNeed: 189000 },
-          EST: { label: "Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
-        }
-      },
-      {
-        id: "ger",
-        name: "Golden / Emerald / Red",
-        phase: "Mature Phases",
-        badge: "Established Area",
-        fromText: "₱168,300 spot · ₱3,300/mo",
-        tiers: {
-          STD: { label: "Standard (STD)", tcp: 198000, spot: 168300, spotDp: 31680, splitDp12: 3300, bal80: 158400, m2: 6600, m3: 5111, m5: 3524, atNeed: 297000 },
-          PRM: { label: "Premium (PRM)", tcp: 238000, spot: 202300, spotDp: 38080, splitDp12: 3967, bal80: 190400, m2: 7933, m3: 6144, m5: 4235, atNeed: 357000 },
-          SPR: { label: "Super Premium", tcp: 300000, spot: 255000, spotDp: 48000, splitDp12: 5000, bal80: 240000, m2: 10000, m3: 7744, m5: 5339, atNeed: 450000 },
-          EST: { label: "Estate (12 Lots)", tcp: 3972000, spot: 3376200, spotDp: 635520, splitDp12: 66200, bal80: 3177600, m2: 132400, m3: 102532, m5: 70684, atNeed: 5958000 }
         }
       }
     ];
@@ -343,9 +340,14 @@
     function applyAgentHeader() {
       document.getElementById("headerAgentName").textContent = activeAgent.name;
       document.getElementById("headerAgentPhone").textContent = activeAgent.phone;
-      document.getElementById("step1Messenger").href = activeAgent.messenger;
-      if (rawAgent !== "jc") {
+      const mEl = document.getElementById("step1Messenger");
+      if (mEl) mEl.href = activeAgent.messenger;
+      if (activeAgent.isTeamDefault) {
+        document.getElementById("footerDeskLine").innerHTML = `<strong class="text-charcoal">Forest Lake Urdaneta</strong> · Cassia Agency Official Team Desk`;
+        document.getElementById("assistedByWrap")?.classList.remove("hidden");
+      } else {
         document.getElementById("footerDeskLine").innerHTML = `<strong class="text-charcoal">${activeAgent.name}</strong> (${activeAgent.phone}) · Cassia Agency`;
+        document.getElementById("assistedByWrap")?.classList.add("hidden");
       }
     }
 
@@ -486,6 +488,10 @@
     async function submitLead(e) {
       e.preventDefault();
       const { sector, tier, mult, planLabel } = currentSelection();
+      const assistedBy = (document.getElementById("assistedBy")?.value || "").trim();
+      const finalAgentTag = activeAgent.isTeamDefault && assistedBy
+        ? assistedBy.slice(0, 48)
+        : rawAgent;
       const payload = {
         fullName: document.getElementById("leadName").value.trim(),
         contact: document.getElementById("leadContact").value.trim(),
@@ -496,9 +502,9 @@
         lotCount: state.tierKey === "EST" ? 12 : state.qty,
         paymentPlan: planLabel,
         estimatedPrice: estimateText(tier, state.planId, mult),
-        notes: "",
+        notes: assistedBy ? `Assisted by: ${assistedBy}` : "",
         source: "fl-urdaneta-site",
-        agent: rawAgent
+        agent: finalAgentTag
       };
 
       const btn = document.getElementById("submitBtn");
