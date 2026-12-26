@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Forest Lake Urdaneta — Official Lot Guide (Cassia Agency)</title>
-  <meta name="description" content="Explore Forest Lake Urdaneta official December 6, 2026 pricing in 3 calm steps and request live lot availability directly from Cassia Agency.">
+  <meta name="description" content="Tingnan ang verified December 6, 2026 presyo ng Forest Lake Urdaneta sa 3 simpleng hakbang at magpa-check ng live slot diretso kay JC Cañizares / Cassia Agency.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ivory: '#FAF9F6',
-            forest: '#1B4332',
-            forestDark: '#133024',
-            sage: '#EDF5F0',
-            sageLine: '#CFE0D5',
-            gold: '#A67C2E',
-            charcoal: '#1F2924',
-            muted: '#5C6660',
-            line: '#E5E7E2'
+            ivory: '#F7F8F5',
+            forest: '#0E4B32',
+            forestDeep: '#093523',
+            forestSoft: '#1B6345',
+            sage: '#EDF1EA',
+            gold: '#C9A44C',
+            goldInk: '#7C5E14',
+            charcoal: '#1C2B23',
+            muted: '#3F5248',
+            line: 'rgba(14, 75, 50, 0.14)'
           },
           fontFamily: {
             serif: ['Lora', 'Georgia', 'serif'],
@@ -36,241 +37,325 @@
   </script>
 
   <style>
+    :root {
+      --fl-glass-blur: 10px;
+      --fl-glass-card: rgba(255, 255, 255, 0.86);
+      --fl-glass-card-strong: rgba(255, 255, 255, 0.92);
+      --fl-glass-halo: rgba(247, 248, 245, 0.72);
+      --fl-forest: #0E4B32;
+      --fl-forest-deep: #093523;
+      --fl-gold: #C9A44C;
+    }
+
     body {
-      background-color: #FAF9F6;
-      color: #1F2924;
+      background-color: #DCE7DE;
+      color: #1C2B23;
+      min-height: 100vh;
     }
-    .step-panel {
-      animation: fadeUp 0.22s ease-out;
+
+    /* Fixed real Forest Lake Urdaneta blurred background — NO outer borders */
+    .fl-bg-layer {
+      position: fixed;
+      inset: -20px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
+    .fl-bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: blur(var(--fl-glass-blur)) saturate(1.22) contrast(1.03);
+      transform: scale(1.04);
+    }
+    .fl-bg-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(247, 248, 245, 0.72) 0%,
+        rgba(237, 244, 238, 0.46) 45%,
+        rgba(229, 240, 231, 0.56) 78%,
+        rgba(242, 246, 242, 0.78) 100%
+      );
+    }
+    .fl-bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 86% 12%, rgba(201, 164, 76, 0.16) 0%, rgba(14, 75, 50, 0.08) 55%, rgba(14, 75, 50, 0.16) 100%);
+    }
+
+    .glass-panel {
+      background: var(--fl-glass-halo);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 30px rgba(9, 53, 35, 0.08);
+    }
+    .glass-card {
+      background: var(--fl-glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 8px 24px rgba(9, 53, 35, 0.09);
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+    }
+    .glass-card:hover {
+      background: var(--fl-glass-card-strong);
+      border-color: rgba(14, 75, 50, 0.28);
+    }
+    .glass-card.active {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: #0E4B32 !important;
+      box-shadow: 0 10px 28px rgba(14, 75, 50, 0.14), inset 4px 0 0 #C9A44C !important;
+    }
+
+    .plan-btn {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(14, 75, 50, 0.16);
+      transition: all 0.16s ease;
+    }
+    .plan-btn.active {
+      background: #0E4B32 !important;
+      color: #FFFFFF !important;
+      border-color: #0E4B32 !important;
+      box-shadow: 0 6px 18px rgba(9, 53, 35, 0.22);
+    }
+
+    .step-panel { animation: fadeUp 0.22s ease-out; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .choice-card {
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .choice-card.active {
-      border-color: #1B4332 !important;
-      background-color: #EDF5F0 !important;
-      box-shadow: 0 2px 12px rgba(27, 67, 50, 0.08);
-    }
-    .plan-btn.active {
-      background-color: #1B4332;
-      color: #FFFFFF;
-      border-color: #1B4332;
-    }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased overflow-x-hidden flex flex-col">
+<body class="font-sans antialiased overflow-x-hidden flex flex-col relative">
 
-  <!-- CALM HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
-    <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+  <!-- FULL-BLEED CLEARER GREEN FROSTED GLASS BACKGROUND -->
+  <div class="fl-bg-layer" aria-hidden="true">
+    <img src="assets/fl-urdaneta-gate-bg.jpg" alt="">
+  </div>
+  <div class="fl-bg-veil" aria-hidden="true"></div>
+  <div class="fl-bg-glow" aria-hidden="true"></div>
+
+  <!-- TOP ACCENT BAR -->
+  <div class="h-1.5 w-full relative z-30" style="background: linear-gradient(90deg, #0E4B32 0%, #1B6345 62%, #C9A44C 100%);"></div>
+
+  <!-- GLASS HEADER -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-white/70 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-forest shrink-0"></span>
         <div class="truncate">
-          <div class="font-serif font-semibold text-sm sm:text-base text-forest leading-tight truncate">Forest Lake Urdaneta</div>
-          <div class="text-[10px] text-muted uppercase tracking-wider leading-tight">Cassia Agency</div>
+          <div class="font-serif font-bold text-lg text-forestDeep leading-tight truncate">Forest<span class="text-gold">Lake</span></div>
+          <div class="text-[10px] font-bold text-muted uppercase tracking-[0.18em] leading-tight">Urdaneta • Cassia Agency</div>
         </div>
       </div>
       <div class="text-right shrink-0">
-        <div id="headerAgentName" class="text-[11px] sm:text-xs font-semibold text-charcoal leading-tight">Official Lot Guide</div>
-        <div id="headerAgentPhone" class="text-[10px] text-muted leading-tight">Active Phases 2 &amp; 3</div>
+        <div id="headerAgentName" class="text-[11px] sm:text-xs font-bold text-charcoal leading-tight">SC John Edcee Cañizares</div>
+        <div id="headerAgentPhone" class="text-[10px] font-semibold text-forest leading-tight">0919 368 2062</div>
       </div>
     </div>
   </header>
 
   <!-- MAIN WIZARD -->
-  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-5 pb-8">
+  <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-4 pt-5 pb-10">
 
     <!-- PROGRESS BAR (3 STEPS) -->
-    <div class="mb-5">
-      <div class="flex items-center justify-between text-[11px] font-medium mb-2">
-        <button type="button" onclick="goStep(1)" id="crumb1" class="text-forest font-semibold">1. Phase</button>
-        <span class="text-line">/</span>
-        <button type="button" onclick="goStep(2)" id="crumb2" class="text-muted hover:text-forest">2. Lot &amp; Plan</button>
-        <span class="text-line">/</span>
+    <div class="glass-panel rounded-2xl px-4 py-3 mb-5">
+      <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold mb-2">
+        <button type="button" onclick="goStep(1)" id="crumb1" class="text-forestDeep font-bold">1. Phase</button>
+        <span class="text-gold">/</span>
+        <button type="button" onclick="goStep(2)" id="crumb2" class="text-muted hover:text-forest">2. Lote at Bayad</button>
+        <span class="text-gold">/</span>
         <button type="button" onclick="goStep(3)" id="crumb3" class="text-muted hover:text-forest">3. Availability</button>
       </div>
-      <div class="h-1.5 w-full bg-line rounded-full overflow-hidden">
-        <div id="progressBar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 33.33%"></div>
+      <div class="h-1.5 w-full bg-white/80 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full rounded-full transition-all duration-300" style="width: 33.33%; background: linear-gradient(90deg, #0E4B32, #C9A44C);"></div>
       </div>
     </div>
 
     <!-- STEP 1: PICK A PHASE -->
     <section id="step1" class="step-panel space-y-4">
-      <div class="space-y-1.5">
-        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">
-          Secure a peaceful family lot early — starting at <span class="text-forest">₱1,333/mo</span>.
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="assets/duo-jc-rowena-avatar.jpg" alt="SC JC Cañizares at AM Rowena Comilang"
+            class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/70 shadow-sm shrink-0">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-goldInk">Dec 6, 2026 Verified Pricelist</div>
+            <div id="trustLine" class="text-xs font-semibold text-charcoal leading-snug">JC Cañizares &amp; AM Rowena Comilang</div>
+          </div>
+        </div>
+        <h1 class="font-serif text-[26px] sm:text-3xl font-semibold text-forestDeep leading-snug">
+          Mapayapang lote para sa pamilya — <em class="italic text-forestSoft font-medium">simula sa ₱1,333/mo.</em>
         </h1>
-        <p class="text-xs sm:text-sm text-muted">
-          Same park: <strong class="text-charcoal">₱68K</strong> (spot today) vs <strong class="text-charcoal">₱198K</strong> (mature phase) · Official Dec 6, 2026 pricelist.
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Parehong parke: <strong class="text-charcoal">₱68,000</strong> (Spot Cash ngayon) vs <strong class="text-charcoal">₱198,000</strong> (Mature Phase). Walang rush, kumpirmado muna sa branch bago magbayad.
         </p>
       </div>
 
       <div id="sectorGrid" class="space-y-2.5"></div>
 
       <button type="button" onclick="goStep(2)"
-        class="w-full py-3.5 rounded-xl bg-forest hover:bg-forestDark text-white font-semibold text-sm transition shadow-sm">
-        Next: Choose Lot Type &amp; Payment
+        class="w-full py-4 rounded-2xl bg-forest hover:bg-forestDeep text-white font-bold text-sm tracking-wide transition shadow-lg">
+        Sunod: Piliin ang Lote at Bayad
       </button>
 
-      <div class="flex items-center justify-center gap-4 pt-1 text-xs text-muted">
-        <button type="button" onclick="openPricelistModal()" class="underline underline-offset-2 hover:text-forest">View Official Pricelist</button>
-        <span>·</span>
-        <a id="step1Messenger" href="https://m.me/jhn.cnzrs" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-forest">Message Directly</a>
+      <div class="flex items-center justify-center gap-4 pt-1 text-xs font-semibold text-forestDeep">
+        <button type="button" onclick="openPricelistModal()" class="underline underline-offset-2 hover:text-forestSoft">Tingnan ang Official Pricelist</button>
+        <span class="text-gold">•</span>
+        <a id="step1Messenger" href="https://m.me/jhn.cnzrs" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-forestSoft">Mag-message Direkta</a>
       </div>
     </section>
 
     <!-- STEP 2: LOT TYPE & PAYMENT -->
     <section id="step2" class="step-panel hidden space-y-4">
-      <div class="flex items-start justify-between gap-3">
+      <div class="glass-panel rounded-2xl p-4 flex items-start justify-between gap-3">
         <div>
-          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">Choose lot type &amp; payment</h2>
-          <p id="step2Subtitle" class="text-xs text-muted mt-0.5">King &amp; Queen Palm · Phase 2 &amp; 3</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-forestDeep">Piliin ang lote at bayaran</h2>
+          <p id="step2Subtitle" class="text-xs text-muted mt-0.5 font-medium">King &amp; Queen Palm · Phase 2 &amp; 3</p>
         </div>
-        <button type="button" onclick="goStep(1)" class="text-xs font-medium text-forest underline underline-offset-2 shrink-0 mt-1">Change phase</button>
+        <button type="button" onclick="goStep(1)" class="text-xs font-bold text-forest underline underline-offset-2 shrink-0 mt-1">Palitan</button>
       </div>
 
       <!-- TIER CARDS -->
       <div id="tierGrid" class="grid grid-cols-2 gap-2.5"></div>
 
       <!-- QUANTITY -->
-      <div id="qtyRow" class="bg-white border border-line rounded-xl px-4 py-3 flex items-center justify-between">
+      <div id="qtyRow" class="glass-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
         <div>
-          <div class="text-xs font-semibold text-charcoal">Number of lots</div>
-          <div class="text-[11px] text-muted">Single or companion lots (1–12)</div>
+          <div class="text-xs font-bold text-charcoal">Ilang lote?</div>
+          <div class="text-[11px] text-muted">Isa o magkatabi para sa pamilya (1–12)</div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="adjustQty(-1)" class="w-8 h-8 rounded-lg border border-line text-charcoal hover:bg-sage font-semibold">−</button>
-          <span id="qtyDisplay" class="w-12 text-center text-sm font-semibold text-forest">1</span>
-          <button type="button" onclick="adjustQty(1)" class="w-8 h-8 rounded-lg border border-line text-charcoal hover:bg-sage font-semibold">+</button>
+          <button type="button" onclick="adjustQty(-1)" class="w-9 h-9 rounded-xl border border-line bg-white text-charcoal hover:bg-sage font-bold text-base">−</button>
+          <span id="qtyDisplay" class="w-10 text-center text-sm font-extrabold text-forest tabular-nums">1</span>
+          <button type="button" onclick="adjustQty(1)" class="w-9 h-9 rounded-xl border border-line bg-white text-charcoal hover:bg-sage font-bold text-base">+</button>
         </div>
       </div>
 
       <!-- 2 PRIMARY PAYMENT BUTTONS -->
-      <div class="space-y-2">
-        <div class="text-xs font-semibold text-charcoal">Payment option</div>
+      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold text-charcoal">Paraan ng bayad</div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" id="btnSplit12" onclick="setPlan('split12')"
-            class="plan-btn py-3 px-3 rounded-xl border border-line bg-white text-xs sm:text-sm font-semibold text-charcoal">
+            class="plan-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal">
             Monthly (12-Mo DP)
           </button>
           <button type="button" id="btnSpot" onclick="setPlan('spot')"
-            class="plan-btn py-3 px-3 rounded-xl border border-line bg-white text-xs sm:text-sm font-semibold text-charcoal">
+            class="plan-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal">
             Spot Cash (15% Off)
           </button>
         </div>
 
         <button type="button" onclick="toggleOtherPlans()" id="togglePlansBtn"
-          class="text-xs text-gold font-medium underline underline-offset-2 pt-0.5">
-          See 2 / 3 / 5-Year Plans
+          class="text-xs text-goldInk font-bold underline underline-offset-2 pt-0.5">
+          Tingnan ang 2 / 3 / 5-Year Plans
         </button>
 
         <div id="extraPlans" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-          <button type="button" id="btnSpotDp" onclick="setPlan('spotDp')" class="plan-btn py-2 px-2 rounded-lg border border-line bg-white text-[11px] font-medium text-charcoal">20% Spot DP</button>
-          <button type="button" id="btnM2" onclick="setPlan('m2')" class="plan-btn py-2 px-2 rounded-lg border border-line bg-white text-[11px] font-medium text-charcoal">2 Yrs (0% Int)</button>
-          <button type="button" id="btnM3" onclick="setPlan('m3')" class="plan-btn py-2 px-2 rounded-lg border border-line bg-white text-[11px] font-medium text-charcoal">3 Yrs (10% Int)</button>
-          <button type="button" id="btnM5" onclick="setPlan('m5')" class="plan-btn py-2 px-2 rounded-lg border border-line bg-white text-[11px] font-medium text-charcoal">5 Yrs (12% Int)</button>
+          <button type="button" id="btnSpotDp" onclick="setPlan('spotDp')" class="plan-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-charcoal">20% Spot DP</button>
+          <button type="button" id="btnM2" onclick="setPlan('m2')" class="plan-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-charcoal">2 Yrs (0% Int)</button>
+          <button type="button" id="btnM3" onclick="setPlan('m3')" class="plan-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-charcoal">3 Yrs (10% Int)</button>
+          <button type="button" id="btnM5" onclick="setPlan('m5')" class="plan-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-charcoal">5 Yrs (12% Int)</button>
         </div>
       </div>
 
       <!-- CLEAN ESTIMATE BOX -->
-      <div class="bg-sage border border-sageLine rounded-xl p-4 flex items-center justify-between gap-3">
+      <div class="rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 text-white shadow-lg" style="background: rgba(9, 53, 35, 0.94); border: 1px solid rgba(229, 209, 155, 0.42);">
         <div>
-          <div class="text-[11px] text-muted font-medium">Estimated amount</div>
-          <div id="estimateMain" class="text-lg sm:text-xl font-serif font-semibold text-forest">₱1,333/mo × 12 mos</div>
+          <div class="text-[11px] text-white/75 font-semibold uppercase tracking-wider">Tantiyang hulog / bayad</div>
+          <div id="estimateMain" class="text-base sm:text-xl font-serif font-semibold text-white mt-0.5 tabular-nums whitespace-nowrap">₱1,333/mo × 12 mos</div>
         </div>
-        <div class="text-right text-[11px] text-muted">
-          <div>List TCP: <strong id="estimateTcp" class="text-charcoal">₱80,000</strong></div>
-          <div>At-need ref: <span id="estimateAtNeed">₱120,000</span></div>
+        <div class="text-right text-[11px] text-white/80 tabular-nums">
+          <div>Regular TCP: <strong id="estimateTcp" class="text-[#E5D19B]">₱80,000</strong></div>
+          <div>At-Need ref: <span id="estimateAtNeed">₱120,000</span></div>
         </div>
       </div>
 
       <div class="flex gap-2.5">
         <button type="button" onclick="goStep(1)"
-          class="px-5 py-3.5 rounded-xl border border-line bg-white text-charcoal text-sm font-medium hover:bg-sage transition">
-          Back
+          class="glass-card px-5 py-3.5 rounded-2xl text-charcoal text-sm font-bold">
+          Bumalik
         </button>
         <button type="button" onclick="goStep(3)"
-          class="flex-1 py-3.5 rounded-xl bg-forest hover:bg-forestDark text-white font-semibold text-sm transition shadow-sm">
-          Next: Check Availability
+          class="flex-1 py-3.5 rounded-2xl bg-forest hover:bg-forestDeep text-white font-bold text-sm transition shadow-lg">
+          Sunod: I-check ang Live Slot
         </button>
       </div>
     </section>
 
     <!-- STEP 3: 3-FIELD INQUIRY -->
     <section id="step3" class="step-panel hidden space-y-4">
-      <div>
-        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">Check live availability</h2>
-        <p class="text-xs text-muted mt-0.5">Exact live slot confirmed at branch office before payment.</p>
+      <div class="glass-panel rounded-2xl p-4">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-forestDeep">I-check ang live availability</h2>
+        <p class="text-xs text-muted mt-0.5">Kinukumpirma muna namin sa Urdaneta branch ang eksaktong lote bago ang anumang bayad.</p>
       </div>
 
       <!-- COMPACT SELECTION SUMMARY PILL -->
-      <div class="bg-sage border border-sageLine rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3" style="box-shadow: 0 8px 24px rgba(9,53,35,0.09), inset 4px 0 0 #C9A44C;">
         <div class="min-w-0">
-          <div id="summarySelection" class="text-xs sm:text-sm font-semibold text-forest truncate">King &amp; Queen Palm · STD (1 lot)</div>
-          <div id="summaryPlan" class="text-[11px] text-muted truncate">Monthly (12-Mo DP) · ₱1,333/mo × 12 mos</div>
+          <div id="summarySelection" class="text-xs sm:text-sm font-bold text-forestDeep truncate">King &amp; Queen Palm · STD (1 lot)</div>
+          <div id="summaryPlan" class="text-[11px] text-muted truncate font-medium">Monthly (12-Mo DP) · ₱1,333/mo × 12 mos</div>
         </div>
-        <button type="button" onclick="goStep(2)" class="text-xs font-medium text-forest underline underline-offset-2 shrink-0">Edit</button>
+        <button type="button" onclick="goStep(2)" class="text-xs font-bold text-forest underline underline-offset-2 shrink-0">Baguhin</button>
       </div>
 
-      <form id="leadForm" class="bg-white border border-line rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm" onsubmit="submitLead(event)">
+      <form id="leadForm" class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5" onsubmit="submitLead(event)">
         <div>
-          <label for="leadName" class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
-          <input id="leadName" type="text" required placeholder="e.g. Maria Santos"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
+          <label for="leadName" class="block text-xs font-bold text-charcoal mb-1">Buong Pangalan *</label>
+          <input id="leadName" type="text" required placeholder="hal. Maria Santos"
+            class="w-full px-3.5 py-3 rounded-xl border border-line bg-white/95 focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
         </div>
 
         <div>
-          <label for="leadContact" class="block text-xs font-semibold text-charcoal mb-1">Phone / Messenger *</label>
-          <input id="leadContact" type="text" required placeholder="09XX XXX XXXX or FB name"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
+          <label for="leadContact" class="block text-xs font-bold text-charcoal mb-1">Cellphone / Messenger *</label>
+          <input id="leadContact" type="text" required placeholder="09XX XXX XXXX o pangalan sa FB"
+            class="w-full px-3.5 py-3 rounded-xl border border-line bg-white/95 focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
         </div>
 
         <div>
-          <label for="leadEmail" class="block text-xs font-semibold text-charcoal mb-1">Email <span class="font-normal text-muted">(optional — for your copy)</span></label>
-          <input id="leadEmail" type="email" placeholder="you@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
-        </div>
-
-        <div id="assistedByWrap">
-          <label for="assistedBy" class="block text-xs font-semibold text-charcoal mb-1">Who assisted you? <span class="font-normal text-muted">(optional — credits your agent)</span></label>
-          <input id="assistedBy" type="text" placeholder="Agent name, or leave blank if from Page"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-ivory focus:bg-white focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
+          <label for="leadEmail" class="block text-xs font-bold text-charcoal mb-1">Email <span class="font-normal text-muted">(opsyonal — para sa kopya niyo)</span></label>
+          <input id="leadEmail" type="email" placeholder="ikaw@gmail.com"
+            class="w-full px-3.5 py-3 rounded-xl border border-line bg-white/95 focus:border-forest outline-none text-sm text-charcoal placeholder:text-muted/60">
         </div>
 
         <button id="submitBtn" type="submit"
-          class="w-full py-3.5 rounded-xl bg-forest hover:bg-forestDark text-white font-semibold text-sm transition shadow-sm">
-          Check Live Availability
+          class="w-full py-4 rounded-2xl bg-forest hover:bg-forestDeep text-white font-bold text-sm transition shadow-lg">
+          I-check ang Live Slot
         </button>
 
-        <div id="formStatus" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+        <div id="formStatus" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
       </form>
 
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted pt-1">
-        <button type="button" onclick="openPricelistModal()" class="underline underline-offset-2 hover:text-forest">View Official Pricelist</button>
-        <span>·</span>
-        <button type="button" onclick="sendViaMessenger()" class="underline underline-offset-2 hover:text-forest">Message Directly</button>
-        <span>·</span>
-        <button type="button" onclick="copyQuote()" class="underline underline-offset-2 hover:text-forest">Copy Summary</button>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-forestDeep pt-1">
+        <button type="button" onclick="openPricelistModal()" class="underline underline-offset-2 hover:text-forestSoft">Official Pricelist</button>
+        <span class="text-gold">•</span>
+        <button type="button" onclick="sendViaMessenger()" class="underline underline-offset-2 hover:text-forestSoft">Mag-message Direkta</button>
+        <span class="text-gold">•</span>
+        <button type="button" onclick="copyQuote()" class="underline underline-offset-2 hover:text-forestSoft">Kopyahin ang Summary</button>
       </div>
     </section>
   </main>
 
-  <!-- CALM FOOTER -->
-  <footer class="border-t border-line bg-white py-4 px-4 text-center text-[11px] text-muted space-y-1">
-    <div id="footerDeskLine"><strong class="text-charcoal">Forest Lake Urdaneta</strong> · Cassia Agency Official Team Desk</div>
-    <div class="text-[10px]">Official Dec 6, 2026 regular pricelist. Exact live slot confirmed at branch office before payment.</div>
-    <div class="text-[10px] text-muted/80">Digital System by JC Cañizares</div>
+  <!-- CALM GLASS FOOTER -->
+  <footer class="relative z-10 bg-white/75 backdrop-blur-md border-t border-white/80 py-5 px-4 text-center text-[11px] text-muted space-y-1">
+    <div id="footerDeskLine"><strong class="text-forestDeep">SC John Edcee Cañizares</strong> (0919 368 2062) • AM Rowena A. Comilang (0917 755 9492)</div>
+    <div class="text-[10px]">Official Dec 6, 2026 regular pricelist. Kinukumpirma muna ang eksaktong slot sa branch bago magbayad.</div>
+    <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-forest/80 pt-0.5">Digital Desk: JC Cañizares • Cassia Agency</div>
   </footer>
 
   <!-- PRICELIST MODAL -->
-  <div id="pricelistModal" class="hidden fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm flex flex-col p-4">
+  <div id="pricelistModal" class="hidden fixed inset-0 z-50 bg-forestDeep/92 backdrop-blur-sm flex flex-col p-4">
     <div class="flex items-center justify-between max-w-4xl w-full mx-auto pb-3">
       <div class="text-xs sm:text-sm font-semibold text-white">Official Regular Pricelist — Effective Dec 06, 2026</div>
-      <button type="button" onclick="closePricelistModal()" class="px-3.5 py-1.5 rounded-lg bg-white text-charcoal text-xs font-semibold">Close</button>
+      <button type="button" onclick="closePricelistModal()" class="px-4 py-1.5 rounded-lg bg-white text-charcoal text-xs font-bold">Isara</button>
     </div>
     <div class="flex-1 overflow-auto flex items-start justify-center">
       <img src="assets/dec-06-2026-regular-pricelist.jpg" alt="Forest Lake Urdaneta Official Pricelist Effective December 6, 2026" class="max-w-4xl w-full rounded-xl shadow-2xl">
@@ -279,48 +364,57 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGPJJ8y1dS3p2RDIPUAaG9TE8BcQe5jVZEe2FVzbi2aCSeThspn5QveA9yU_eQ8eyaDw/exec";
-    const CASSIA_PAGE_MESSENGER_URL = "https://m.me/61597949466086";
+    const DEFAULT_MESSENGER_URL = "https://m.me/jhn.cnzrs";
 
-    // Team-First multi-agent attribution:
-    // - No ?agent=  -> Generic Cassia Agency header (ZERO personal phone number hoarding!)
-    // - ?agent=jc   -> SC John Edcee Cañizares (0919 368 2062)
-    // - ?agent=rowena -> AM Rowena A. Comilang (0917 755 9492)
-    // - ?agent=<id>&name=<Name>&phone=<09xx>&fb=<m.me/handle> -> 100% THAT agent's own contact!
+    // Multi-agent link attribution: ?agent=jc | ?agent=rowena | ?agent=<custom>
     const AGENTS = {
-      team: { name: "Official Lot Guide", phone: "Cassia Agency • Active Ph 2–3", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: true },
-      jc: { name: "SC John Edcee Cañizares", phone: "0919 368 2062", messenger: "https://m.me/jhn.cnzrs", isTeamDefault: false },
-      rowena: { name: "AM Rowena A. Comilang", phone: "0917 755 9492", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: false },
-      lorie: { name: "Cassia Agency Desk", phone: "Official Branch Guide", messenger: CASSIA_PAGE_MESSENGER_URL, isTeamDefault: true }
+      jc: { name: "SC John Edcee Cañizares", phone: "0919 368 2062", messenger: DEFAULT_MESSENGER_URL },
+      rowena: { name: "AM Rowena A. Comilang", phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL },
+      lorie: { name: "Cassia Agency Desk", phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL }
     };
 
     const params = new URLSearchParams(window.location.search);
-    const rawAgentParam = (params.get("agent") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
-    const rawAgent = rawAgentParam || "team";
-    const customName = (params.get("name") || "").replace(/[<>]/g, "").trim().slice(0, 48);
-    const customPhone = (params.get("phone") || "").replace(/[^0-9+\-\s()]/g, "").trim().slice(0, 20);
-    const customFbRaw = (params.get("fb") || "").trim().replace(/[^a-zA-Z0-9._\-/:]/g, "");
-    const customMessenger = customFbRaw
-      ? (customFbRaw.startsWith("https://m.me/") ? customFbRaw : `https://m.me/${customFbRaw.replace(/^\/+/, "")}`)
-      : "";
-    const activeAgent = AGENTS[rawAgent] || {
-      name: customName || `Cassia Agent (${rawAgent})`,
-      phone: customPhone || "Ask the agent who shared this",
-      messenger: customMessenger || CASSIA_PAGE_MESSENGER_URL,
-      isTeamDefault: false
-    };
+    const rawAgent = (params.get("agent") || "jc").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "jc";
+    const activeAgent = AGENTS[rawAgent] || { name: `Cassia Agent (${rawAgent})`, phone: "0917 755 9492", messenger: DEFAULT_MESSENGER_URL };
 
     const SECTORS = [
       {
         id: "kq",
         name: "King & Queen Palm",
-        phase: "Phase 2 & 3 (Active)",
-        badge: "Available Lots Now",
-        fromText: "₱68,000 spot · ₱1,333/mo",
+        phase: "Phase 2 & 3",
+        badge: "Pinakasulit na Simula",
+        fromText: "₱68,000 Spot Cash • ₱1,333/mo DP",
         tiers: {
           STD: { label: "Standard (STD)", tcp: 80000, spot: 68000, spotDp: 12800, splitDp12: 1333, bal80: 64000, m2: 2667, m3: 2065, m5: 1424, atNeed: 120000 },
           PRM: { label: "Premium (PRM)", tcp: 89000, spot: 75650, spotDp: 14240, splitDp12: 1483, bal80: 71200, m2: 2967, m3: 2297, m5: 1584, atNeed: 133500 },
           SPR: { label: "Super Premium", tcp: 123000, spot: 104550, spotDp: 19680, splitDp12: 2050, bal80: 98400, m2: 4100, m3: 3175, m5: 2189, atNeed: 184500 },
-          EST: { label: "Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
+          EST: { label: "Family Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
+        }
+      },
+      {
+        id: "jade",
+        name: "Jade Palm",
+        phase: "Phase 2",
+        badge: "Limitadong Slots",
+        fromText: "₱81,600 Spot Cash • ₱1,600/mo DP",
+        tiers: {
+          STD: { label: "Standard (STD)", tcp: 96000, spot: 81600, spotDp: 15360, splitDp12: 1600, bal80: 76800, m2: 3200, m3: 2478, m5: 1708, atNeed: 144000 },
+          PRM: { label: "Premium (PRM)", tcp: 106000, spot: 90100, spotDp: 16960, splitDp12: 1767, bal80: 84800, m2: 3533, m3: 2736, m5: 1886, atNeed: 159000 },
+          SPR: { label: "Super Premium", tcp: 126000, spot: 107100, spotDp: 20160, splitDp12: 2100, bal80: 100800, m2: 4200, m3: 3253, m5: 2242, atNeed: 189000 },
+          EST: { label: "Family Estate (12 Lots)", tcp: 2064000, spot: 1754400, spotDp: 330240, splitDp12: 34400, bal80: 1651200, m2: 68800, m3: 53280, m5: 36730, atNeed: 3096000 }
+        }
+      },
+      {
+        id: "ger",
+        name: "Golden / Emerald / Red",
+        phase: "Mature Phases",
+        badge: "Prime Area",
+        fromText: "₱168,300 Spot Cash • ₱3,300/mo DP",
+        tiers: {
+          STD: { label: "Standard (STD)", tcp: 198000, spot: 168300, spotDp: 31680, splitDp12: 3300, bal80: 158400, m2: 6600, m3: 5111, m5: 3524, atNeed: 297000 },
+          PRM: { label: "Premium (PRM)", tcp: 238000, spot: 202300, spotDp: 38080, splitDp12: 3967, bal80: 190400, m2: 7933, m3: 6144, m5: 4235, atNeed: 357000 },
+          SPR: { label: "Super Premium", tcp: 300000, spot: 255000, spotDp: 48000, splitDp12: 5000, bal80: 240000, m2: 10000, m3: 7744, m5: 5339, atNeed: 450000 },
+          EST: { label: "Family Estate (12 Lots)", tcp: 3972000, spot: 3376200, spotDp: 635520, splitDp12: 66200, bal80: 3177600, m2: 132400, m3: 102532, m5: 70684, atNeed: 5958000 }
         }
       }
     ];
@@ -340,14 +434,10 @@
     function applyAgentHeader() {
       document.getElementById("headerAgentName").textContent = activeAgent.name;
       document.getElementById("headerAgentPhone").textContent = activeAgent.phone;
-      const mEl = document.getElementById("step1Messenger");
-      if (mEl) mEl.href = activeAgent.messenger;
-      if (activeAgent.isTeamDefault) {
-        document.getElementById("footerDeskLine").innerHTML = `<strong class="text-charcoal">Forest Lake Urdaneta</strong> · Cassia Agency Official Team Desk`;
-        document.getElementById("assistedByWrap")?.classList.remove("hidden");
-      } else {
-        document.getElementById("footerDeskLine").innerHTML = `<strong class="text-charcoal">${activeAgent.name}</strong> (${activeAgent.phone}) · Cassia Agency`;
-        document.getElementById("assistedByWrap")?.classList.add("hidden");
+      document.getElementById("step1Messenger").href = activeAgent.messenger;
+      if (rawAgent !== "jc") {
+        document.getElementById("trustLine").textContent = `Gabay ni ${activeAgent.name} • Cassia Agency`;
+        document.getElementById("footerDeskLine").innerHTML = `<strong class="text-forestDeep">${activeAgent.name}</strong> (${activeAgent.phone}) • Cassia Agency`;
       }
     }
 
@@ -359,7 +449,7 @@
     }
 
     function estimateText(tier, planId, mult) {
-      if (planId === "spot") return `${peso(tier.spot * mult)} (one-time)`;
+      if (planId === "spot") return `${peso(tier.spot * mult)} (isang bayaran)`;
       if (planId === "spotDp") return `${peso(tier.spotDp * mult)} Spot DP + ${peso(tier.bal80 * mult)} bal`;
       if (planId === "split12") return `${peso(tier.splitDp12 * mult)}/mo × 12 mos`;
       if (planId === "m2") return `${peso(tier.m2 * mult)}/mo × 24 mos`;
@@ -372,7 +462,7 @@
       [1, 2, 3].forEach(i => {
         document.getElementById("step" + i).classList.toggle("hidden", i !== n);
         const c = document.getElementById("crumb" + i);
-        c.className = i === n ? "text-forest font-semibold" : (i < n ? "text-charcoal hover:text-forest" : "text-muted hover:text-forest");
+        c.className = i === n ? "text-forestDeep font-bold" : (i < n ? "text-charcoal hover:text-forest" : "text-muted hover:text-forest");
       });
       document.getElementById("progressBar").style.width = (n * 33.3333) + "%";
       render();
@@ -385,13 +475,13 @@
         const active = s.id === state.sectorId;
         return `
           <button type="button" onclick="setSector('${s.id}')"
-            class="choice-card w-full text-left p-4 rounded-2xl border border-line bg-white hover:border-forest/40 flex items-center justify-between gap-3 ${active ? 'active' : ''}">
+            class="glass-card w-full text-left p-4 rounded-2xl flex items-center justify-between gap-3 ${active ? 'active' : ''}">
             <div class="min-w-0">
-              <div class="text-[10px] uppercase font-semibold tracking-wider text-gold">${s.badge} · ${s.phase}</div>
-              <div class="font-serif text-lg font-semibold text-charcoal mt-0.5">${s.name}</div>
-              <div class="text-xs text-muted mt-0.5">${s.fromText}</div>
+              <div class="text-[10px] uppercase font-bold tracking-[0.14em] text-goldInk">${s.badge} • ${s.phase}</div>
+              <div class="font-serif text-lg font-semibold text-forestDeep mt-0.5">${s.name}</div>
+              <div class="text-xs text-muted mt-0.5 font-medium tabular-nums">${s.fromText}</div>
             </div>
-            <div class="w-5 h-5 rounded-full border-2 shrink-0 flex items-center justify-center ${active ? 'border-forest bg-forest' : 'border-line'}">
+            <div class="w-5 h-5 rounded-full border-2 shrink-0 flex items-center justify-center ${active ? 'border-forest bg-forest' : 'border-forest/25 bg-white'}">
               ${active ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
             </div>
           </button>
@@ -410,10 +500,10 @@
         const m = k === "EST" ? 1 : state.qty;
         return `
           <button type="button" onclick="setTier('${k}')"
-            class="choice-card text-left p-3.5 rounded-xl border border-line bg-white hover:border-forest/40 ${active ? 'active' : ''}">
-            <div class="text-xs font-semibold text-charcoal">${t.label}</div>
-            <div class="font-serif text-base font-semibold text-forest mt-1">${peso(t.tcp * m)}</div>
-            <div class="text-[10px] text-muted mt-0.5">Spot: ${peso(t.spot * m)}</div>
+            class="glass-card text-left p-3.5 rounded-2xl ${active ? 'active' : ''}">
+            <div class="text-xs font-bold text-charcoal">${t.label}</div>
+            <div class="font-serif text-base font-bold text-forestDeep mt-1 tabular-nums">${peso(t.tcp * m)}</div>
+            <div class="text-[11px] text-muted mt-0.5 tabular-nums">Spot: ${peso(t.spot * m)}</div>
           </button>
         `;
       }).join("");
@@ -445,7 +535,7 @@
     function toggleOtherPlans() {
       const box = document.getElementById("extraPlans");
       const hidden = box.classList.toggle("hidden");
-      document.getElementById("togglePlansBtn").textContent = hidden ? "See 2 / 3 / 5-Year Plans" : "Hide Extra Plans";
+      document.getElementById("togglePlansBtn").textContent = hidden ? "Tingnan ang 2 / 3 / 5-Year Plans" : "Itago ang ibang plans";
     }
 
     function quoteText() {
@@ -465,9 +555,9 @@
 
     function showStatus(msg, kind) {
       const el = document.getElementById("formStatus");
-      el.className = "rounded-xl p-3 text-xs font-medium border " + (
+      el.className = "rounded-xl p-3 text-xs font-semibold border " + (
         kind === "ok"
-          ? "bg-sage border-sageLine text-forest"
+          ? "bg-sage border-forest/20 text-forestDeep"
           : "bg-amber-50 border-amber-200 text-amber-800"
       );
       el.textContent = msg;
@@ -476,8 +566,8 @@
 
     function copyQuote() {
       navigator.clipboard?.writeText(quoteText()).then(() => {
-        showStatus("Summary copied. You can paste it into Messenger anytime.", "ok");
-      }).catch(() => showStatus("Copy not available in this browser view.", "warn"));
+        showStatus("Nakopya na ang summary. Pwede niyo po i-paste sa Messenger.", "ok");
+      }).catch(() => showStatus("Hindi makopya sa browser view na ito.", "warn"));
     }
 
     function sendViaMessenger() {
@@ -488,10 +578,6 @@
     async function submitLead(e) {
       e.preventDefault();
       const { sector, tier, mult, planLabel } = currentSelection();
-      const assistedBy = (document.getElementById("assistedBy")?.value || "").trim();
-      const finalAgentTag = activeAgent.isTeamDefault && assistedBy
-        ? assistedBy.slice(0, 48)
-        : rawAgent;
       const payload = {
         fullName: document.getElementById("leadName").value.trim(),
         contact: document.getElementById("leadContact").value.trim(),
@@ -502,14 +588,14 @@
         lotCount: state.tierKey === "EST" ? 12 : state.qty,
         paymentPlan: planLabel,
         estimatedPrice: estimateText(tier, state.planId, mult),
-        notes: assistedBy ? `Assisted by: ${assistedBy}` : "",
+        notes: "",
         source: "fl-urdaneta-site",
-        agent: finalAgentTag
+        agent: rawAgent
       };
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = "Sending...";
+      btn.textContent = "Ipinapadala...";
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -518,13 +604,13 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        showStatus("Request received. We will confirm exact live slot availability at the branch office shortly.", "ok");
+        showStatus("Natanggap na po! Kukumpirmahin namin sa branch ang eksaktong live slot.", "ok");
         document.getElementById("leadForm").reset();
       } catch (err) {
-        showStatus(`Could not send right now. Tap "Message Directly" or call ${activeAgent.phone}.`, "warn");
+        showStatus(`Hindi maipadala ngayon. Pindutin ang "Mag-message Direkta" o tumawag sa ${activeAgent.phone}.`, "warn");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Check Live Availability";
+        btn.textContent = "I-check ang Live Slot";
       }
     }
 
